@@ -74,9 +74,10 @@ body.home .rail, body:not(.ready) .rail { opacity: 0; pointer-events: none; tran
 /* ---------- panels ---------- */
 .panel { position: fixed; left: var(--gut); top: 46%; transform: translateY(-50%); width: min(560px, 46vw); z-index: 4;
   pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
-.panel > * { transform: translateY(18px); filter: blur(6px); transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+/* (They come up out of the dark. Not out of a blur: the browser stopped for half a second to learn how to draw it.) */
+.panel > * { transform: translateY(18px); opacity: 0; transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .8s ease; }
 .panel.on { pointer-events: auto; opacity: 1; visibility: visible; transition: opacity .8s ease, visibility 0s; }
-.panel.on > * { transform: none; filter: none; }
+.panel.on > * { transform: none; opacity: 1; }
 .panel.on > :nth-child(2) { transition-delay: .07s; } .panel.on > :nth-child(3) { transition-delay: .14s; }
 .panel.on > :nth-child(4) { transition-delay: .21s; } .panel.on > :nth-child(5) { transition-delay: .28s; }
 .panel.on > :nth-child(6) { transition-delay: .35s; }
@@ -98,7 +99,7 @@ body.home .rail, body:not(.ready) .rail { opacity: 0; pointer-events: none; tran
 #clock i::after, #press i::after { right: auto; left: calc(var(--at, 1) * 100% - 4px); }
 #clock b { position: absolute; bottom: 14px; left: calc(var(--at, 1) * 100%); transform: translateX(-50%); font: 500 15px/1 var(--mono, inherit); font-style: normal; white-space: nowrap; color: var(--c); }
 .enter { display: inline-flex; align-items: center; gap: 14px; margin: 30px 0 0; padding: 8px 8px 8px 22px; border-radius: 999px;
-  border: 1px solid rgba(236,231,219,.28); background: rgba(4,5,7,.55); backdrop-filter: blur(6px); text-decoration: none;
+  border: 1px solid rgba(236,231,219,.28); background: rgba(4,5,7,.7); text-decoration: none;
   font-size: 14px; letter-spacing: .02em; transition: border-color .3s, box-shadow .3s; }
 .enter svg { flex: none; }
 .enter span { background: var(--c); color: #0d0b0a; font-weight: 600; font-size: 12px; letter-spacing: .14em; border-radius: 999px;
@@ -175,7 +176,7 @@ body.nogl #gl, body.nogl #seed, body.nogl #rings, body.nogl #track, body.nogl .r
 body.nogl .hud { position: static; opacity: 1; pointer-events: auto; }
 body.nogl main { padding: 4vh var(--gut) 12vh; display: grid; gap: 12vh; }
 body.nogl .panel { position: static; transform: none; width: auto; max-width: 640px; opacity: 1; visibility: visible; pointer-events: auto; }
-body.nogl .panel > * { transform: none; filter: none; }
+body.nogl .panel > * { transform: none; opacity: 1; }
 body.nogl .hero { text-align: left; }
 body.nogl .hz { position: static; width: auto; height: auto; margin: 0; clip-path: none; font: 400 clamp(38px, 8vw, 104px)/1 var(--serif); letter-spacing: .18em; text-transform: uppercase; }
 body.nogl .nogl-note { display: block; padding: 0 var(--gut); font-size: 12px; opacity: .5; }
@@ -200,7 +201,7 @@ body.nogl .nogl-note { display: block; padding: 0 var(--gut); font-size: 12px; o
   .gh { display: none; } /* GitHub stays on the map, at the end */
 }
 @media (prefers-reduced-motion: reduce) {
-  .panel > *, .panel.on > * { transition: none; filter: none; transform: none; }
+  .panel > *, .panel.on > * { transition: none; opacity: 1; transform: none; }
   .hint i { animation: none; }
   #seed { animation: none; }
 }
