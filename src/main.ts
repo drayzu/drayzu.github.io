@@ -78,10 +78,19 @@ function pintaPared(dt: number) {
   const css = `rgb(${pared.map(Math.round).join(' ')})`; if (css === dicho) return; dicho = css;
   document.documentElement.style.setProperty('--pared', css); PARED.setRGB(pared[0] / 255, pared[1] / 255, pared[2] / 255);
 }
+// La barra de desplazamiento y el marco del navegador siguen a lo que se ve: el color de la pared, o negro sobre una película.
+let marco = rgb(pinta[0].color), marcoDicho = ''; const tema = $<HTMLMetaElement>('meta[name=theme-color]');
+function pintaMarco(dt: number) {
+  const medio = innerHeight / 2, m = abren.some(({ s }) => { const r = s.getBoundingClientRect(); return r.top < medio && r.bottom > medio; }) ? [4, 5, 8] : pared;
+  const k = calma ? 1 : Math.min(1, dt * 7); marco = marco.map((v, i) => (Math.abs(m[i] - v) < 0.6 ? m[i] : v + (m[i] - v) * k));
+  const c = marco.map(Math.round), css = `rgb(${c.join(', ')})`; if (css === marcoDicho) return; marcoDicho = css; tema.content = css;
+  const hacia = c[0] * 0.3 + c[1] * 0.6 + c[2] * 0.1 < 90 ? 255 : 20, asa = c.map((v) => Math.round(v + (hacia - v) * 0.45));
+  document.documentElement.style.scrollbarColor = `rgb(${asa.join(' ')}) ${css}`;
+}
 let altura = scrollY, ultima = scrollY, quieto = 1, antes = performance.now();
 function cuadro(ahora: number) {
   const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora; rueda?.raf(ahora);
-  const tapa = abren[0].s.getBoundingClientRect().top, hayInicio = tapa > 0, vh = innerHeight; pintaPared(dt);
+  const tapa = abren[0].s.getBoundingClientRect().top, hayInicio = tapa > 0, vh = innerHeight; pintaPared(dt); pintaMarco(dt);
   inicio.style.visibility = hayInicio ? 'visible' : 'hidden'; if (hayInicio) galeria?.pinta(ahora, dt);
   const f = cierre.getBoundingClientRect(), hayFinal = !!final && f.top < vh;
   if (hayFinal) final!.pinta(ahora, dt);
