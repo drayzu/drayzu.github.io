@@ -1,7 +1,7 @@
 @font-face { font-family: Archivo; src: url('@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: Alegreya; src: url('@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: Alegreya; font-style: italic; src: url('@fontsource-variable/alegreya/files/alegreya-latin-wght-italic.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
-:root { --pared: #b4d0ea; --tinta: #14110f; --gris: color-mix(in srgb, var(--tinta) 82%, transparent); --lado: clamp(20px, 4.2vw, 80px); color-scheme: light; }
+:root { --pared: #f0b79a; --tinta: #14110f; --gris: color-mix(in srgb, var(--tinta) 82%, transparent); --lado: clamp(20px, 4.2vw, 80px); color-scheme: light; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--pared); color: var(--tinta); font: 400 17px/1.55 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
