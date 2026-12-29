@@ -3,7 +3,7 @@ export const T: Record<string, [string, string]> = {
   salta: ['Ir a los proyectos', 'Skip to the projects'],
   'nav.p': ['Proyectos', 'Projects'], 'nav.c': ['Contacto', 'Contact'],
   quien: ['Estudio Computación en la Universidad de Chile. Hago experiencias web en 3D y software que se usa.', 'I study Computer Science at the University of Chile. I make 3D web experiences and software people use.'],
-  bajo: ['Baja para entrar', 'Scroll to go in'],
+  bajo: matchMedia('(hover: hover)').matches ? ['Cada letra es un proyecto', 'Each letter is a project'] : ['Toca una letra', 'Tap a letter'],
   'hz.t': ['Siete obras interactivas sobre el universo, la vida y la mente. Todo lo que ves se dibuja en el navegador, con Three.js y TypeScript.', 'Seven interactive pieces about the universe, life and the mind. Everything you see is drawn in the browser, with Three.js and TypeScript.'],
   'hz.b': ['Entrar a Horizontes', 'Enter Horizontes'],
   ab: ['Toca temas difíciles', 'Deals with difficult themes'],
