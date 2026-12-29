@@ -48,32 +48,36 @@
       <div class="rendijas" id="rendijas"></div>
     </section>
 
-    <section class="caso" id="maipu">
-      <div class="caso-texto">
-        <h2>Emergencias Maipú</h2>
-        <p class="grande" data-t="ma.g"></p>
-        <p data-t="ma.t"></p>
-        <dl><div><dt data-t="d.rol"></dt><dd data-t="ma.rol"></dd></div><div><dt data-t="d.cod"></dt><dd data-t="ma.cod"></dd></div></dl>
-      </div>
-      <div class="caso-vista maipu-vista">
-        <video data-v="maipu" muted loop playsinline width="1280" height="584" data-a="ma.v"></video>
-        <img src="/medios/maipu-solicitudes.webp" width="1350" height="860" loading="lazy" data-a="ma.i">
+    <section class="cine" id="maipu">
+      <video poster="/medios/maipu.webp" data-v="maipu" muted loop playsinline width="1600" height="718" data-a="ma.v"></video>
+      <div class="ficha" id="ficha-maipu">
+        <div class="ficha-texto">
+          <h2>Emergencias Maipú</h2><p class="grande" data-t="ma.g"></p>
+          <div><p data-t="ma.t"></p>
+          <dl><div><dt data-t="d.rol"></dt><dd data-t="ma.rol"></dd></div><div><dt data-t="d.cod"></dt><dd data-t="ma.cod"></dd></div></dl></div>
+        </div>
+        <figure class="capturas"><img src="/medios/maipu-solicitudes.webp" width="1350" height="860" loading="lazy" data-a="ma.i"><img src="/medios/maipu-planificacion-rutas.webp" width="1350" height="860" loading="lazy" data-a="ma.i2"><figcaption data-t="ma.n"></figcaption></figure>
       </div>
     </section>
 
-    <section class="caso vuelta" id="dashai">
-      <div class="caso-texto">
-        <h2>DashAI</h2>
-        <p class="grande" data-t="da.g"></p>
-        <p data-t="da.t"></p>
-        <dl><div><dt data-t="d.rol"></dt><dd data-t="da.rol"></dd></div><div><dt data-t="d.cod"></dt><dd data-t="da.cod"></dd></div></dl>
-        <p class="enlaces"><a class="boton tinta" href="https://github.com/DashAISoftware/DashAI" data-t="da.b"></a><a class="simple" href="https://dash-ai.com/">dash-ai.com</a></p>
+    <section class="abre" id="dashai">
+      <div class="escenario">
+        <div class="ventana"><video poster="/medios/dashai.webp" data-v="dashai" muted loop playsinline aria-hidden="true"></video></div>
+        <div class="obra-texto claro">
+          <h2 class="ancho">DashAI</h2>
+          <p data-t="da.v"></p>
+          <p class="enlaces"><a class="boton" href="https://github.com/DashAISoftware/DashAI" data-t="da.b"></a><a class="simple" href="https://dash-ai.com/">dash-ai.com</a></p>
+        </div>
       </div>
-      <div class="caso-vista pila" id="pila">
-        <img src="/medios/dashai-2.webp" width="1600" height="900" loading="lazy" data-a="da.i2">
-        <img src="/medios/dashai-3.webp" width="1600" height="900" loading="lazy" data-a="da.i3">
-        <img src="/medios/dashai-1.webp" width="1600" height="900" loading="lazy" data-a="da.i1">
-        <p class="nota" data-t="da.n"></p>
+    </section>
+    <section class="cine" id="memoria">
+      <div class="ficha" id="ficha-dashai">
+        <div class="ficha-texto">
+          <p class="grande" data-t="da.g"></p>
+          <div><p data-t="da.t"></p>
+          <dl><div><dt data-t="d.rol"></dt><dd data-t="da.rol"></dd></div><div><dt data-t="d.cod"></dt><dd data-t="da.cod"></dd></div></dl></div>
+        </div>
+        <figure class="capturas"><img src="/medios/dashai-2.webp" width="1600" height="900" loading="lazy" data-a="da.i2"><img src="/medios/dashai-1.webp" width="1600" height="900" loading="lazy" data-a="da.i1"><figcaption data-t="da.n"></figcaption></figure>
       </div>
     </section>
 

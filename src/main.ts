@@ -33,7 +33,7 @@ const mira = new IntersectionObserver((l) => l.forEach(({ target, isIntersecting
 }), { rootMargin: '25% 0px' });
 document.querySelectorAll<HTMLVideoElement>('video[data-v]').forEach((v) => mira.observe(v));
 const asoma = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); asoma.unobserve(e.target); } }), { threshold: 0.18 });
-document.querySelectorAll('.siete, .caso, .drai, .carta, .cierre').forEach((e) => asoma.observe(e));
+document.querySelectorAll('.siete, .drai, .carta, .cierre').forEach((e) => asoma.observe(e));
 
 // — la portada —
 const inicio = $('#inicio'), lienzo = $<HTMLCanvasElement>('#muro'), pie = $('#pie'), hz = $('#hz'), bajo = $('#bajo'), barra = $('#barra');
@@ -54,7 +54,7 @@ lienzo.addEventListener('click', (e) => { if (!galeria || entra > 0.02) return; 
 
 // — todo lo que depende del desplazamiento —
 const abren = [...document.querySelectorAll<HTMLElement>('.abre')].map((s) => ({ s, v: s.querySelector<HTMLElement>('.ventana')!, t: s.querySelector<HTMLElement>('.obra-texto')! }));
-const pila = $('#pila'), oscuras = [...document.querySelectorAll<HTMLElement>('.abre')];
+const oscuras = [...document.querySelectorAll<HTMLElement>('.abre, .cine > video')];
 let altura = scrollY, entra = 0, antes = performance.now(), primera = true;
 const avance = (s: HTMLElement) => { const r = s.getBoundingClientRect(); return { p: Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))), llega: 1 - r.top / innerHeight, cerca: r.top < innerHeight * 1.2 && r.bottom > -innerHeight * 0.2, r }; };
 function texto(t: HTMLElement, k: number) { t.style.setProperty('--k', k.toFixed(3)); t.style.visibility = k < 0.01 ? 'hidden' : 'visible'; }
@@ -74,7 +74,6 @@ function cuadro(ahora: number) {
   for (const s of oscuras) { const r = s.getBoundingClientRect(); if (r.top < 30 && r.bottom > 40) fondo = true; }
   barra.classList.toggle('claro', fondo); barra.classList.toggle('solida', !fondo && i.r.bottom < 60);
   if (Math.abs(scrollY - altura) > 6) { barra.classList.toggle('fuera', scrollY > altura && i.r.bottom < 60); altura = scrollY; } // al bajar deja ver; al subir vuelve
-  const q = avance(pila); if (q.cerca) pila.style.setProperty('--p', calma ? '1' : suave(0.15, 1.05, q.llega).toFixed(4));
   primera = false; requestAnimationFrame(cuadro);
 }
 requestAnimationFrame(cuadro);
