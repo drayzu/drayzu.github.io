@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diego Reyes</title>
   <meta name="description" content="Portafolio de Diego Reyes. Computación en la Universidad de Chile, experiencias web en 3D y software.">
-  <meta name="theme-color" content="#eceef0">
+  <meta name="theme-color" content="#ff5b35">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Diego Reyes">
   <meta property="og:description" content="Computación en la Universidad de Chile, experiencias web en 3D y software.">
@@ -13,6 +13,7 @@
   <meta property="og:image" content="https://drayzu.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icono.png">
   <link rel="stylesheet" href="/src/estilo.css">
 </head>
 <body>
@@ -27,7 +28,7 @@
   </header>
 
   <main>
-    <section id="inicio">
+    <section id="inicio" data-pared="#ff5b35">
       <div class="escenario">
         <canvas id="muro" aria-hidden="true"></canvas>
         <h1>Diego Reyes</h1>
@@ -49,23 +50,20 @@
       </div>
     </section>
 
-    <section class="siete" id="horizontes" aria-label="Horizontes">
+    <section class="siete" id="horizontes" data-pared="#0a0b10" aria-label="Horizontes">
       <div class="rendijas" id="rendijas"></div>
     </section>
 
-    <section class="sala" id="maipu">
-      <div class="nicho pantalla"><video poster="/medios/maipu.webp" data-v="maipu" muted loop playsinline width="1600" height="718" data-a="ma.v"></video><span class="cantos"><i></i><i></i><i></i><i></i></span></div>
-      <div class="muro-texto">
-        <h2>Emergencias Maipú</h2>
-        <p data-t="ma.g"></p>
-      </div>
-      <div class="cartela">
-        <b data-t="ma.rol"></b>
+    <section class="maipu" id="maipu" data-pared="#f6b3cd">
+      <video class="pantalla" poster="/medios/maipu.webp" data-v="maipu" muted loop playsinline width="1600" height="718" data-a="ma.v"></video>
+      <h2>Emergencias Maipú</h2>
+      <p class="frase" data-t="ma.g"></p>
+      <div class="detalle">
         <p data-t="ma.t"></p>
-        <p class="fina" data-t="ma.fina"></p>
+        <p><b data-t="ma.rol"></b><br><span data-t="ma.fina"></span></p>
       </div>
-      <figure class="cuadro uno"><div class="nicho "><img src="/medios/maipu-solicitudes.webp" width="1350" height="860" loading="lazy" data-a="ma.i"><span class="cantos"><i></i><i></i><i></i><i></i></span></div><figcaption class="cartela"><b data-t="ma.c1"></b><p data-t="ma.d1"></p></figcaption></figure>
-      <figure class="cuadro dos"><div class="nicho "><img src="/medios/maipu-planificacion-rutas.webp" width="1350" height="860" loading="lazy" data-a="ma.i2"><span class="cantos"><i></i><i></i><i></i><i></i></span></div><figcaption class="cartela"><b data-t="ma.c2"></b><p data-t="ma.d2"></p></figcaption></figure>
+      <figure class="uno"><img src="/medios/maipu-solicitudes.webp" width="1350" height="860" loading="lazy" data-a="ma.i"><figcaption><b data-t="ma.c1"></b> <span data-t="ma.d1"></span></figcaption></figure>
+      <figure class="dos"><img src="/medios/maipu-planificacion-rutas.webp" width="1350" height="860" loading="lazy" data-a="ma.i2"><figcaption><b data-t="ma.c2"></b> <span data-t="ma.d2"></span></figcaption></figure>
     </section>
 
     <section class="abre" id="dashai">
@@ -78,7 +76,7 @@
         </div>
       </div>
     </section>
-    <section class="cine" id="memoria">
+    <section class="cine" id="memoria" data-pared="#10173f">
       <div class="ficha" id="ficha-dashai">
         <div class="ficha-texto">
           <p class="grande" data-t="da.g"></p>
@@ -100,7 +98,7 @@
       </div>
     </section>
 
-    <section class="drai" id="drai">
+    <section class="drai" id="drai" data-pared="#f3ae3d">
       <div class="drai-texto">
         <h2>Drai</h2>
         <p class="grande" data-t="dr.g"></p>
@@ -121,7 +119,7 @@
       </div>
     </section>
 
-    <section class="par">
+    <section class="par" data-pared="#9fd9bb">
       <a class="carta" id="atlas" href="https://drayzu.github.io/Atlas/">
         <span class="marco"><video data-v="atlas" muted loop playsinline aria-hidden="true"></video></span>
         <h2>Atlas</h2><p data-t="at.t"></p>
@@ -132,7 +130,7 @@
       </a>
     </section>
 
-    <section class="cierre" id="contacto">
+    <section class="cierre" id="contacto" data-pared="#ff5b35">
       <canvas id="muro-final" aria-hidden="true"></canvas>
       <h2 data-t="co.h"></h2>
       <div class="pie">

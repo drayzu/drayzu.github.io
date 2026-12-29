@@ -10,7 +10,8 @@ type Fuente = { alto: number; letras: Record<string, { caja: number[]; trazo: Or
 const NOMBRE = ['DIEGO', 'REYES'];
 /** Qué proyecto va detrás de cada letra del cierre: los más oscuros primero, para que se lea contra la pared. */
 export const ORDEN_CIERRE = [4, 9, 2, 5, 3, 8, 7, 6, 1, 0];
-const PARED = new THREE.Color('#eceef0');
+/** El color de la pared; la página lo va cambiando. */
+export const PARED = new THREE.Color('#ff5b35');
 
 function contornos(trazo: Orden[], k: number, dx: number, dy: number): THREE.Vector2[][] {
   const salida: THREE.Vector2[][] = []; let c: THREE.Path | null = null;
@@ -155,6 +156,6 @@ export class Galeria {
     const c = this.camara.position.set(mx, this.subida + my, this.lejos);
     this.camara.lookAt(mx * 0.12, this.subida + my * 0.12, -this.hondo); this.comunes.ojo.value.copy(c);
     this.comunes.luz.value.set(this.suave.x * 0.55, this.suave.y * 0.4);
-    this.renderer.render(this.escena, this.camara);
+    this.renderer.setClearColor(PARED); this.renderer.render(this.escena, this.camara);
   }
 }

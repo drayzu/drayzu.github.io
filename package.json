@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource-variable/alegreya": "^6.0.1",
     "@fontsource-variable/archivo": "^6.0.1",
+    "lenis": "^1.3.32",
     "three": "^0.184.0"
   },
   "devDependencies": {
