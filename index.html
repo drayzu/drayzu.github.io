@@ -1,149 +1,134 @@
 <!doctype html>
-<html lang="en" style="background:#040507">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Horizontes · drayzu</title>
-  <meta name="description" content="Horizontes, a series of seven interactive pieces by drayzu: Espacio, Tiempo, Destino, Infinito, Mente, Abismo and Vida, and the Atlas, the library behind them.">
-  <meta name="theme-color" content="#040507">
+  <title>Diego Reyes</title>
+  <meta name="description" content="Portafolio de Diego Reyes. Computación en la Universidad de Chile, experiencias web en 3D y software.">
+  <meta name="theme-color" content="#eceef0">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Horizontes · drayzu">
-  <meta property="og:description" content="Everything, from here. Seven interactive pieces, from the whole universe to a single person.">
+  <meta property="og:title" content="Diego Reyes">
+  <meta property="og:description" content="Computación en la Universidad de Chile, experiencias web en 3D y software.">
   <meta property="og:url" content="https://drayzu.github.io/">
   <meta property="og:image" content="https://drayzu.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <!-- (here and not from the script: the page is never painted without it) -->
-  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/estilo.css">
 </head>
-<body class="locked">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="shade" id="shade"></div>
-  <div id="track"></div>
-
-  <!-- the light everything comes from: it is there before the rest has loaded -->
-  <i id="seed" aria-hidden="true"></i>
-  <!-- and the rings it leaves on the water while it waits for a hand -->
-  <i id="rings" aria-hidden="true"><i></i><i></i></i>
-
-  <header class="hud">
-    <a class="logo" href="#" data-go="0">drayzu<span>HORIZONTES</span></a>
-    <!-- the controls of the other pieces: line icons, the word under each on hover -->
-    <div class="chips">
-      <a class="chip gh" href="https://github.com/drayzu"><span class="chip-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="chip-t">GitHub</span></a>
-      <button id="sound" class="chip" aria-pressed="false"><span class="chip-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5"/><path d="M18.5 7a7.5 7.5 0 0 1 0 10"/></svg></span><span class="chip-t" data-t="ui.sound">Sound</span></button>
-      <button id="play" class="chip" aria-pressed="false"><span class="chip-k"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></span><span class="chip-t" data-t="ui.play">Play</span></button>
-      <button id="lang" class="chip" data-t-label="ui.lang.label" aria-label="Ver en español"><span class="chip-k" data-t="ui.lang.k">ES</span><span class="chip-t" data-t="ui.lang">Español</span></button>
-    </div>
+<body>
+  <a class="salta" href="#proyectos" data-t="salta">Ir a los proyectos</a>
+  <header id="barra">
+    <a class="marca" href="#inicio">Diego Reyes</a>
+    <nav>
+      <a href="#proyectos" data-t="nav.p">Proyectos</a>
+      <a href="#contacto" data-t="nav.c">Contacto</a>
+      <button id="idioma" lang="en" aria-label="View in English">English</button>
+    </nav>
   </header>
 
   <main>
-    <section class="panel hero" data-stop="0">
-      <p class="kick" data-t="series">A SERIES IN SEVEN PIECES</p>
-      <h1 class="hz">Horizontes</h1>
-      <p class="tag" data-t="hero.tag">Everything, from here.</p>
-      <p class="hint"><i></i><span data-t="hero.hint">SCROLL TO TRAVEL</span></p>
+    <section id="inicio">
+      <div class="escenario">
+        <canvas id="muro" aria-hidden="true"></canvas>
+        <h1>Diego Reyes</h1>
+        <div class="pie" id="pie">
+          <p class="quien" data-t="quien"></p>
+          <p class="bajo" id="bajo" aria-hidden="true"></p>
+        </div>
+        <div class="obra-texto claro" id="hz">
+          <h2 class="ancho">Horizontes</h2>
+          <p data-t="hz.t"></p>
+          <a class="boton" href="https://drayzu.github.io/Horizontes/" data-t="hz.b"></a>
+        </div>
+      </div>
+      <i id="proyectos"></i>
     </section>
 
-    <section class="panel" data-stop="1" style="--c:var(--pot)">
-      <p class="kick"><span data-t="pot.axis"></span></p>
-      <h2 data-t="name.space">Espacio</h2>
-      <p class="tag" data-t="pot.tag"></p>
-      <div class="ruler"><span data-t="pot.left"></span><i></i><span data-t="pot.right"></span></div>
-      <a class="enter" href="https://drayzu.github.io/Espacio/" data-dive><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>drayzu.github.io/Espacio<span data-t="enter">ENTER</span></a>
+    <section class="siete" id="horizontes" aria-label="Horizontes">
+      <div class="rendijas" id="rendijas"></div>
     </section>
 
-    <section class="panel" data-stop="2" style="--c:var(--time)">
-      <p class="kick"><span data-t="time.axis"></span></p>
-      <h2 data-t="name.time">Tiempo</h2>
-      <p class="tag" data-t="time.tag"></p>
-      <div class="ruler" id="clock"><span data-t="time.left"></span><i><b aria-hidden="true"></b></i><span data-t="time.right"></span></div>
-      <a class="enter" href="https://drayzu.github.io/Tiempo/" data-dive><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>drayzu.github.io/Tiempo<span data-t="enter">ENTER</span></a>
-    </section>
-
-    <section class="panel" data-stop="3" style="--c:var(--civ)">
-      <p class="kick"><span data-t="civ.axis"></span></p>
-      <h2 data-t="name.civ">Destino</h2>
-      <p class="tag" data-t="civ.tag"></p>
-      <div class="ruler"><span data-t="civ.left"></span><i></i><span data-t="civ.right"></span></div>
-      <a class="enter" href="https://drayzu.github.io/Destino/" data-dive><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>drayzu.github.io/Destino<span data-t="enter">ENTER</span></a>
-    </section>
-
-    <section class="panel" data-stop="4" style="--c:var(--inf)">
-      <p class="kick"><span data-t="inf.axis"></span></p>
-      <h2 data-t="name.inf">Infinito</h2>
-      <p class="tag" data-t="inf.tag"></p>
-      <div class="ruler"><span data-t="inf.left"></span><i></i><span data-t="inf.right"></span></div>
-      <a class="enter" href="https://drayzu.github.io/Infinito/" data-dive><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>drayzu.github.io/Infinito<span data-t="enter">ENTER</span></a>
-    </section>
-
-    <section class="panel" data-stop="5" style="--c:var(--men)">
-      <p class="kick"><span data-t="men.axis"></span></p>
-      <h2 data-t="name.men">Mente</h2>
-      <p class="tag" data-t="men.tag"></p>
-      <div class="ruler"><span data-t="men.left"></span><i></i><span data-t="men.right"></span></div>
-      <a class="enter" href="https://drayzu.github.io/Mente/" data-dive><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>drayzu.github.io/Mente<span data-t="enter">ENTER</span></a>
-    </section>
-
-    <!-- Abismo opens as a plain link, without the light falling in, and says first what it speaks of -->
-    <section class="panel" data-stop="6" style="--c:var(--abi)">
-      <p class="kick"><span data-t="abi.axis"></span></p>
-      <h2 data-t="name.abi">Abismo</h2>
-      <p class="tag" data-t="abi.tag"></p>
-      <div class="ruler" id="press"><span data-t="abi.left"></span><i></i><span data-t="abi.right"></span></div>
-      <p class="note" data-t="abi.note"></p>
-      <a class="enter" href="https://drayzu.github.io/Abismo/"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>drayzu.github.io/Abismo<span data-t="enter">ENTER</span></a>
-    </section>
-
-    <section class="panel" data-stop="7" style="--c:var(--vid)">
-      <p class="kick"><span data-t="vid.axis"></span></p>
-      <h2 data-t="name.vid">Vida</h2>
-      <p class="tag" data-t="vid.tag"></p>
-      <div class="ruler"><span data-t="vid.left"></span><i></i><span data-t="vid.right"></span></div>
-      <a class="enter" href="https://drayzu.github.io/Vida/" data-dive><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>drayzu.github.io/Vida<span data-t="enter">ENTER</span></a>
-    </section>
-
-    <section class="panel observer" data-stop="8">
-      <h2>drayzu</h2>
-      <p class="tag" data-t="map.tag"></p>
-      <div class="links">
-        <a href="https://github.com/drayzu">GITHUB</a>
-        <a id="other-home" href="https://users.dcc.uchile.cl/~direyes/">DCC</a>
-        <a class="ico" href="https://www.linkedin.com/in/diego-reyes-aravena" aria-label="LinkedIn" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x=".75" y=".75" width="14.5" height="14.5" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="5" cy="4.8" r="1" fill="currentColor"/><path d="M5 7.3V12M8.2 12V7.3m0 2.4c0-1.4.9-2.4 2-2.4s1.9.8 1.9 2.3V12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+    <section class="caso" id="maipu">
+      <div class="caso-texto">
+        <h2>Emergencias Maipú</h2>
+        <p class="grande" data-t="ma.g"></p>
+        <p data-t="ma.t"></p>
+        <dl><div><dt data-t="d.rol"></dt><dd data-t="ma.rol"></dd></div><div><dt data-t="d.cod"></dt><dd data-t="ma.cod"></dd></div></dl>
+      </div>
+      <div class="caso-vista maipu-vista">
+        <video data-v="maipu" muted loop playsinline width="1280" height="584" data-a="ma.v"></video>
+        <img src="/medios/maipu-solicitudes.webp" width="1350" height="860" loading="lazy" data-a="ma.i">
       </div>
     </section>
+
+    <section class="caso vuelta" id="dashai">
+      <div class="caso-texto">
+        <h2>DashAI</h2>
+        <p class="grande" data-t="da.g"></p>
+        <p data-t="da.t"></p>
+        <dl><div><dt data-t="d.rol"></dt><dd data-t="da.rol"></dd></div><div><dt data-t="d.cod"></dt><dd data-t="da.cod"></dd></div></dl>
+        <p class="enlaces"><a class="boton tinta" href="https://github.com/DashAISoftware/DashAI" data-t="da.b"></a><a class="simple" href="https://dash-ai.com/">dash-ai.com</a></p>
+      </div>
+      <div class="caso-vista pila" id="pila">
+        <img src="/medios/dashai-2.webp" width="1600" height="900" loading="lazy" data-a="da.i2">
+        <img src="/medios/dashai-3.webp" width="1600" height="900" loading="lazy" data-a="da.i3">
+        <img src="/medios/dashai-1.webp" width="1600" height="900" loading="lazy" data-a="da.i1">
+        <p class="nota" data-t="da.n"></p>
+      </div>
+    </section>
+
+    <section class="abre" id="lejos">
+      <div class="escenario">
+        <div class="ventana"><video poster="/medios/lejos.webp" data-v="lejos" muted loop playsinline aria-hidden="true"></video></div>
+        <div class="obra-texto claro">
+          <h2 class="ancho">Lejos</h2>
+          <p data-t="le.t"></p>
+          <p class="estado" data-t="le.e"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="drai" id="drai">
+      <div class="drai-texto">
+        <h2>Drai</h2>
+        <p class="grande" data-t="dr.g"></p>
+        <p data-t="dr.t"></p>
+        <p class="enlaces"><a class="boton tinta" href="https://www.youtube.com/@soy_drai">YouTube</a><a class="simple" href="https://www.tiktok.com/@soy_drai">TikTok</a></p>
+      </div>
+      <div class="telefono"><video data-v="drai" muted loop playsinline width="720" height="1280" data-a="dr.v"></video></div>
+    </section>
+
+    <section class="abre" id="pc">
+      <div class="escenario">
+        <div class="ventana"><video poster="/medios/pc.webp" data-v="pc" muted loop playsinline aria-hidden="true"></video></div>
+        <div class="obra-texto claro">
+          <h2 class="ancho">PC-2027</h2>
+          <p data-t="pc.t"></p>
+          <a class="boton" href="https://drayzu.github.io/PC-2027/" data-t="pc.b"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="par">
+      <a class="carta" id="atlas" href="https://drayzu.github.io/Atlas/">
+        <span class="marco"><video data-v="atlas" muted loop playsinline aria-hidden="true"></video></span>
+        <h2>Atlas</h2><p data-t="at.t"></p>
+      </a>
+      <a class="carta" id="gdiff" href="https://github.com/drayzu/gdiff">
+        <span class="marco"><video data-v="gdiff" muted loop playsinline aria-hidden="true"></video></span>
+        <h2>gdiff</h2><p data-t="gd.t"></p>
+      </a>
+    </section>
+
+    <section class="cierre" id="contacto">
+      <h2 data-t="co.h"></h2>
+      <p class="grande" data-t="co.t"></p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/diego-reyes-aravena">LinkedIn</a></li>
+        <li><a href="https://github.com/drayzu">GitHub</a></li>
+      </ul>
+    </section>
   </main>
-
-  <button class="lbl" data-go="1" style="--c:var(--pot)"><i class="hit" aria-hidden="true"></i><b data-t="name.space">Espacio</b><span data-t="lbl.pot"></span></button>
-  <button class="lbl" data-go="2" style="--c:var(--time)"><i class="hit" aria-hidden="true"></i><b data-t="name.time">Tiempo</b><span data-t="lbl.time"></span></button>
-  <button class="lbl" data-go="3" style="--c:var(--civ)"><i class="hit" aria-hidden="true"></i><b data-t="name.civ">Destino</b><span data-t="lbl.civ"></span></button>
-  <button class="lbl" data-go="4" style="--c:var(--inf)"><i class="hit" aria-hidden="true"></i><b data-t="name.inf">Infinito</b><span data-t="lbl.inf"></span></button>
-  <button class="lbl" data-go="5" style="--c:var(--men)"><i class="hit" aria-hidden="true"></i><b data-t="name.men">Mente</b><span data-t="lbl.men"></span></button>
-  <button class="lbl" data-go="6" style="--c:var(--abi)"><i class="hit" aria-hidden="true"></i><b data-t="name.abi">Abismo</b><span data-t="lbl.abi"></span></button>
-  <button class="lbl" data-go="7" style="--c:var(--vid)"><i class="hit" aria-hidden="true"></i><b data-t="name.vid">Vida</b><span data-t="lbl.vid"></span></button>
-  <a class="lbl aside" href="https://drayzu.github.io/Atlas/" style="--c:var(--astro)"><i class="hit" aria-hidden="true"></i><b>Atlas</b><span data-t="lbl.astro"></span></a>
-
-  <nav class="rail" aria-label="Stops">
-    <div class="rail-line"><div class="rail-fill" id="rail-fill"></div></div>
-    <ol>
-      <li><button data-go="0" style="--c:var(--ink)"><i></i><span data-t="rail.home">Start</span></button></li>
-      <li><button data-go="1" class="live" style="--c:var(--pot)"><i></i><span data-t="name.space">Espacio</span></button></li>
-      <li><button data-go="2" class="live" style="--c:var(--time)"><i></i><span data-t="name.time">Tiempo</span></button></li>
-      <li><button data-go="3" class="live" style="--c:var(--civ)"><i></i><span data-t="name.civ">Destino</span></button></li>
-      <li><button data-go="4" class="live" style="--c:var(--inf)"><i></i><span data-t="name.inf">Infinito</span></button></li>
-      <li><button data-go="5" class="live" style="--c:var(--men)"><i></i><span data-t="name.men">Mente</span></button></li>
-      <li><button data-go="6" class="live" style="--c:var(--abi)"><i></i><span data-t="name.abi">Abismo</span></button></li>
-      <li><button data-go="7" class="live" style="--c:var(--vid)"><i></i><span data-t="name.vid">Vida</span></button></li>
-      <li><button data-go="8" style="--c:var(--ink)"><i></i><span data-t="rail.map">Map</span></button></li>
-    </ol>
-  </nav>
-
-  <p class="nogl-note" data-t="nogl"></p>
-  <div id="veil"></div>
-
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

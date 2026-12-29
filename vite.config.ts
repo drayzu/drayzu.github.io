@@ -1,8 +1,2 @@
 import { defineConfig } from 'vite';
-
-export default defineConfig({
-  build: {
-    target: 'es2022',
-    chunkSizeWarningLimit: 700, // three.js is most of it, and it is one piece anyway
-  },
-});
+export default defineConfig({ server: { port: 5320 }, build: { target: 'es2022', chunkSizeWarningLimit: 700 } });

@@ -2,10 +2,3 @@ node_modules
 dist
 dist-dcc
 *.log
-__pycache__/
-
-# local only: the earlier direction and the prototypes
-archive/
-prototypes/
-.claude/
-tools/frames/
