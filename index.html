@@ -48,16 +48,19 @@
       <div class="rendijas" id="rendijas"></div>
     </section>
 
-    <section class="cine" id="maipu">
-      <video poster="/medios/maipu.webp" data-v="maipu" muted loop playsinline width="1600" height="718" data-a="ma.v"></video>
-      <div class="ficha" id="ficha-maipu">
-        <div class="ficha-texto">
-          <h2>Emergencias Maipú</h2><p class="grande" data-t="ma.g"></p>
-          <div><p data-t="ma.t"></p>
-          <dl><div><dt data-t="d.rol"></dt><dd data-t="ma.rol"></dd></div><div><dt data-t="d.cod"></dt><dd data-t="ma.cod"></dd></div></dl></div>
-        </div>
-        <figure class="capturas"><img src="/medios/maipu-solicitudes.webp" width="1350" height="860" loading="lazy" data-a="ma.i"><img src="/medios/maipu-planificacion-rutas.webp" width="1350" height="860" loading="lazy" data-a="ma.i2"><figcaption data-t="ma.n"></figcaption></figure>
+    <section class="sala" id="maipu">
+      <div class="nicho pantalla"><video poster="/medios/maipu.webp" data-v="maipu" muted loop playsinline width="1600" height="718" data-a="ma.v"></video><span class="cantos"><i></i><i></i><i></i><i></i></span></div>
+      <div class="muro-texto">
+        <h2>Emergencias Maipú</h2>
+        <p data-t="ma.g"></p>
       </div>
+      <div class="cartela">
+        <b data-t="ma.rol"></b>
+        <p data-t="ma.t"></p>
+        <p class="fina" data-t="ma.fina"></p>
+      </div>
+      <figure class="cuadro uno"><div class="nicho "><img src="/medios/maipu-solicitudes.webp" width="1350" height="860" loading="lazy" data-a="ma.i"><span class="cantos"><i></i><i></i><i></i><i></i></span></div><figcaption class="cartela"><b data-t="ma.c1"></b><p data-t="ma.d1"></p></figcaption></figure>
+      <figure class="cuadro dos"><div class="nicho "><img src="/medios/maipu-planificacion-rutas.webp" width="1350" height="860" loading="lazy" data-a="ma.i2"><span class="cantos"><i></i><i></i><i></i><i></i></span></div><figcaption class="cartela"><b data-t="ma.c2"></b><p data-t="ma.d2"></p></figcaption></figure>
     </section>
 
     <section class="abre" id="dashai">
@@ -125,12 +128,15 @@
     </section>
 
     <section class="cierre" id="contacto">
+      <canvas id="muro-final" aria-hidden="true"></canvas>
       <h2 data-t="co.h"></h2>
-      <p class="grande" data-t="co.t"></p>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/diego-reyes-aravena">LinkedIn</a></li>
-        <li><a href="https://github.com/drayzu">GitHub</a></li>
-      </ul>
+      <div class="pie">
+        <p class="serif" id="despide" data-t="co.t"></p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/diego-reyes-aravena">LinkedIn</a></li>
+          <li><a href="https://github.com/drayzu">GitHub</a></li>
+        </ul>
+      </div>
     </section>
   </main>
   <script type="module" src="/src/main.ts"></script>

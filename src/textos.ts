@@ -11,6 +11,9 @@ export const T: Record<string, [string, string]> = {
   'ma.g': ['Cuando el agua sube, los vecinos piden sacos de arena. Esto decide a quién ir primero y por qué camino.', 'When the water rises, people ask for sandbags. This works out who to reach first, and by which route.'],
   'ma.t': ['La aplicación reúne las solicitudes de la Municipalidad de Maipú, explica la prioridad de cada una, detecta repetidas, sugiere rutas para los camiones y registra la entrega en la puerta.', 'The app gathers the requests received by the Municipality of Maipú, explains the priority of each, spots duplicates, suggests truck routes and records the delivery at the door.'],
   'ma.rol': ['Proyecto de Software del DCC, en equipo', 'Software Project course at DCC, as a team'], 'ma.cod': ['Privado', 'Private'],
+  'ma.fina': ['Código privado. Pantallas con datos de demostración.', 'Private code. Screens with demo data.'],
+  'ma.c1': ['La bandeja', 'The inbox'], 'ma.d1': ['Cada solicitud llega con su prioridad y el motivo. Las que parecen repetidas quedan marcadas.', 'Each request arrives with its priority and the reason for it. Likely duplicates are flagged.'],
+  'ma.c2': ['Las rutas', 'The routes'], 'ma.d2': ['La aplicación sugiere el recorrido; una persona lo revisa y lo aprueba.', 'The app suggests the route; a person reviews and approves it.'],
   'ma.v': ['Animación: una solicitud viaja desde el aviso hasta la entrega de los sacos.', 'Animation: a request travels from the first call to the delivery of the sandbags.'],
   'ma.i': ['Bandeja de solicitudes pendientes.', 'Inbox of pending requests.'], 'ma.i2': ['Planificación de entregas con dos rutas sugeridas.', 'Delivery planning with two suggested routes.'], 'ma.n': ['La aplicación, con datos de demostración.', 'The app, with demo data.'],
   'da.g': ['Adaptar un modelo de lenguaje a tus datos, en tu propio computador y sin programar.', 'Adapt a language model to your own data, on your own computer, without writing code.'],
@@ -28,7 +31,8 @@ export const T: Record<string, [string, string]> = {
   'pc.b': ['Abrir el visor', 'Open the viewer'],
   'at.t': ['La biblioteca de Horizontes: cómo la inteligencia podría transformar mundos y estrellas.', 'The library behind Horizontes: how intelligence could reshape worlds and stars.'],
   'gd.t': ['Un comando que muestra los cambios de tu código en una página que da gusto leer.', 'One command that shows how your code changed, on a page that is a pleasure to read.'],
-  'co.h': ['Conversemos', 'Let’s talk'],
+  co_muro: ['HABLEMOS', 'LET\'S TALK'],
+  'co.h': ['Hablemos', 'Let’s talk'],
   'co.t': ['Si tienes un proyecto, un trabajo o una idea rara, escríbeme.', 'If you have a project, a job or a strange idea, write to me.'],
 };
 export const LETRAS: [string, string][] = [['Horizontes', 'proyectos'], ['Drai', 'drai'], ['Emergencias Maipú', 'maipu'], ['gdiff', 'gdiff'], ['Lejos', 'lejos'], ['Horizontes · Tiempo', 'horizontes'], ['Atlas', 'atlas'], ['Horizontes · Mente', 'horizontes'], ['PC-2027', 'pc'], ['DashAI', 'dashai']];

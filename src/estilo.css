@@ -1,4 +1,6 @@
 @font-face { font-family: Archivo; src: url('@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Alegreya; src: url('@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Alegreya; font-style: italic; src: url('@fontsource-variable/alegreya/files/alegreya-latin-wght-italic.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 :root { --pared: #eceef0; --tinta: #14161a; --gris: #585e67; --lado: clamp(20px, 4.2vw, 80px); color-scheme: light; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--pared); color: var(--tinta); font: 400 17px/1.55 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
@@ -19,7 +21,7 @@ h1, h2 { font-weight: 900; font-stretch: 125%; line-height: .95; letter-spacing:
 #inicio { height: 330vh; position: relative; } #proyectos { position: absolute; bottom: 100vh; }
 #muro { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.plano #muro { display: none; } .plano h1 { all: revert; position: absolute; top: 30%; left: var(--lado); font: 900 min(17vw, 260px)/.9 Archivo; font-stretch: 125%; } .plano #hz { display: none; }
+.plano #muro { display: none; } .plano h1 { all: revert; position: absolute; margin: 0; top: 14%; left: var(--lado); font: 900 min(17vw, 260px)/.9 Archivo; font-stretch: 125%; } .plano #hz { display: none; }
 .pie { position: absolute; inset: auto var(--lado) clamp(24px, 4.6vh, 52px); display: flex; justify-content: space-between; align-items: end; gap: 32px; pointer-events: none; }
 .quien { font-size: clamp(17px, 1.45vw, 24px); line-height: 1.35; max-width: 31em; text-wrap: balance; }
 .bajo { font-weight: 500; white-space: nowrap; color: var(--gris); } .bajo.letra { color: var(--tinta); font-weight: 800; font-stretch: 112%; }
@@ -67,10 +69,25 @@ dl { display: grid; gap: 8px; width: 100%; } dl div { display: grid; grid-templa
 .marco video { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .8, .2, 1); } .carta:hover video { transform: scale(1.04); }
 .carta h2 { font-size: clamp(30px, 3.2vw, 56px); font-stretch: 80%; transition: font-stretch .5s cubic-bezier(.2, .8, .2, 1); margin-top: 8px; } .carta:hover h2 { font-stretch: 125%; } .carta p { max-width: 30em; color: var(--gris); }
 
-.cierre { padding: clamp(60px, 10vh, 120px) var(--lado) clamp(40px, 7vh, 80px); display: grid; gap: 28px; } .cierre h2 { font-size: min(9.7vw, 190px); margin-left: -.04em; }
-.cierre ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 44px; margin-top: 3vh; } .cierre li a { font-size: clamp(24px, 2.6vw, 44px); font-weight: 800; font-stretch: 80%; text-decoration-thickness: 3px; text-underline-offset: 8px; transition: font-stretch .4s; } .cierre li a:hover { font-stretch: 125%; }
+.cierre { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; } #muro-final { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.cierre h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .plano-final #muro-final { display: none; } .cierre.plano-final h2 { width: auto; height: auto; clip-path: none; top: 30%; left: var(--lado); font-size: min(9.7vw, 190px); }
+.cierre .pie { pointer-events: none; } .cierre .pie a { pointer-events: auto; } .serif { font: 400 clamp(21px, 1.9vw, 32px)/1.25 Alegreya, Georgia, serif; max-width: 24em; text-wrap: balance; }
+.cierre ul { list-style: none; padding: 0; display: flex; gap: 10px clamp(24px, 3vw, 48px); } .cierre li a { font-size: clamp(20px, 1.9vw, 32px); font-weight: 800; font-stretch: 80%; text-decoration-thickness: 2px; text-underline-offset: 7px; transition: font-stretch .4s; } .cierre li a:hover { font-stretch: 125%; }
+
+/* La sala: todo cuelga de la misma pared. */
+.sala { padding: clamp(24px, 5vh, 60px) var(--lado) clamp(110px, 18vh, 220px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 36px); align-items: start; background: radial-gradient(60% 34% at 50% 20%, #f6f7f8, transparent), radial-gradient(50% 26% at 30% 78%, #f5f6f7, transparent); }
+.nicho { position: relative; overflow: hidden; background: #c9ced3; } .nicho :is(img, video) { width: 100%; height: auto; transform-origin: 0 0; will-change: transform; }
+.cantos { --brillo: 226 230 234; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 1px 0 rgb(20 30 50 / .16), inset 0 -1px 0 #fff; } .cantos i { position: absolute; inset: 0; --fin: color-mix(in srgb, var(--cara) 58%, rgb(var(--brillo))); }
+.cantos i:nth-child(1) { --cara: #b3b9c0; background: linear-gradient(#c9ced3, var(--fin) var(--gy, 20px)); } .cantos i:nth-child(2) { --cara: #c3c8cd; background: linear-gradient(to left, #dde0e3, var(--fin) var(--gx, 40px)); }
+.cantos i:nth-child(3) { --cara: #e4e7ea; background: linear-gradient(to top, #fbfcfc, var(--fin) var(--gy, 20px)); } .cantos i:nth-child(4) { --cara: #bcc2c8; background: linear-gradient(to right, #d5d9dd, var(--fin) var(--gx, 40px)); }
+.pantalla { grid-column: 1 / -1; }
+.muro-texto { grid-column: 1 / 9; margin-top: clamp(44px, 8vh, 96px); display: grid; gap: clamp(18px, 3vh, 34px); } .muro-texto h2 { font-size: clamp(38px, 5.5vw, 106px); margin-left: -.04em; } .muro-texto p { font: 400 clamp(25px, 2.75vw, 50px)/1.14 Alegreya, Georgia, serif; max-width: 19em; text-wrap: pretty; }
+.cartela { font: 400 17.5px/1.4 Alegreya, Georgia, serif; background: #f9fafb; padding: 22px 24px 24px; box-shadow: 0 1px 0 #fff inset, 0 1px 1px rgb(20 30 50 / .28), 0 10px 16px -9px rgb(20 30 50 / .38); } .cartela b { display: block; text-wrap: balance; font-size: 20px; line-height: 1.2; font-weight: 700; } .cartela em { display: block; margin-top: 2px; } .cartela p { margin-top: 12px; } .cartela .fina { color: var(--gris); font-size: 16px; }
+.sala > .cartela { grid-column: 9 / -1; margin-top: clamp(50px, 9vh, 108px); justify-self: end; max-width: 372px; }
+.cuadro { margin: clamp(80px, 14vh, 170px) 0 0; display: grid; gap: 26px; } .cuadro .cartela { max-width: 310px; padding: 16px 20px 18px; } .cuadro .cartela p { margin-top: 5px; } .cuadro.uno { grid-column: 1 / 8; } .cuadro.dos { grid-column: 8 / -1; margin-top: clamp(150px, 34vh, 380px); }
 
 @media (max-width: 860px) {
+  .muro-texto, .sala > .cartela, .cuadro.uno, .cuadro.dos { grid-column: 1 / -1; } .sala > .cartela { margin-top: 36px; justify-self: start; max-width: none; } .cuadro.uno, .cuadro.dos { margin-top: 64px; gap: 20px; } .sala .pantalla { margin: 0 calc(var(--lado) * -.5); }
   .ficha-texto, .capturas, .drai, .par { grid-template-columns: minmax(0, 1fr); } .pie { flex-direction: column; align-items: start; gap: 14px; } #barra nav a[href='#proyectos'] { display: none; }
   .rendijas { flex-direction: column; height: auto; } .rendijas a { flex: none; height: 23vh; clip-path: inset(0 50%); } .rendijas video { width: 100%; } .rendijas :is(em, small) { opacity: 1; } .rendijas b { font-stretch: 110%; font-size: 20px; }
   .telefono { height: auto; width: min(78%, 360px); } .abre { height: 180vh; } .ventana { clip-path: inset(calc(var(--a) * 34%) calc(var(--a) * 20%)); }
